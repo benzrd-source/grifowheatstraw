@@ -5,6 +5,10 @@
   var P = window.PRODUCTS || [];
   var C = window.CATALOGS || [];
   var SR = window.SERIES || [];
+  /* 静态系列落地页清单（由 tools/build_seo.py 生成）：把站内链接指向可独立收录的 URL */
+  var SEO_PAGES = {};
+  SR.forEach(function (s) { if (s && s.id) SEO_PAGES[s.id] = 1; });
+  function seoPageUrl(g) { return g && g.id && SEO_PAGES[g.id] ? "series/" + g.id + ".html" : ""; }
 
   /* 一个系列里可以有不同的龙头类型；这里定义标准类型名，供筛选、排序和批量导入使用 */
   var TYPE_KEYS = [
@@ -41,7 +45,7 @@
     if (!src) {
       return '<div class="' + esc(cls || "") + '" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:200px;box-sizing:border-box;background:#f5f6f3;color:#a2a8a1;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:20px">Image coming soon</div>';
     }
-    return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" class="' + (cls || "") + '" loading="lazy" onerror="this.style.opacity=.12">';
+    return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" class="' + (cls || "") + '" loading="lazy" decoding="async" onerror="this.style.opacity=.12">';
   }
 
   /* ---------- 系列分组 ----------
@@ -421,7 +425,8 @@
     if (!homeGroups.length) homeGroups = groups.slice(0, 6);
     if (sNav) sNav.innerHTML = homeGroups.map(function (g) {
       var ts = seriesTypes(g), cover = seriesCover(g);
-      return '<a class="home-series-card" href="products.html#series-' + esc(seriesSlug(g.name)) + '">' +
+      var url = seoPageUrl(g) || ("products.html#series-" + seriesSlug(g.name));
+      return '<a class="home-series-card" href="' + esc(url) + '">' +
         '<span class="home-series-cover">' +
           (cover ? '<img src="' + esc(cover) + '" alt="' + esc(g.name) + '" loading="lazy">' : "") +
         "</span>" +
@@ -500,12 +505,16 @@
           catLink = '<a class="series-catalog-link" href="' + esc(g.catalogueFile) + "#page=" + esc(g.cataloguePage) +
             '" target="_blank" rel="noopener">See this series in the catalogue, page ' + esc(g.cataloguePage) + " &rarr;</a>";
         }
+        var pageUrl = seoPageUrl(g);
+        var h2 = pageUrl
+          ? '<h2><a href="' + esc(pageUrl) + '" title="Open the dedicated ' + esc(g.name) + ' page">' + esc(g.name) + " &rarr;</a></h2>"
+          : "<h2>" + esc(g.name) + "</h2>";
         return '<section class="series-block" id="series-' + esc(seriesSlug(g.name)) + '" data-series="' + esc(g.name) + '">' +
           '<div class="series-head">' +
             '<div class="series-head-copy">' +
               '<div class="eyebrow">Series ' + esc(("0" + (i + 1)).slice(-2)) +
                 (g.cataloguePage ? " · Catalogue page " + esc(g.cataloguePage) : "") + "</div>" +
-              "<h2>" + esc(g.name) + "</h2>" +
+              h2 +
               (g.description ? '<p class="series-desc">' + esc(g.description) + "</p>" : "") +
               '<div class="series-types">' +
                 '<span class="type-label">In this series</span>' +

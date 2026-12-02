@@ -56,5 +56,5 @@ window.SITE = {
   "aboutText1": "Taizhou YIDE Sanitary Ware Technology Co., Ltd. is located in Taizhou, Zhejiang, a major manufacturing base for faucets and plumbing products with a particularly complete sanitary ware supply chain system. We are a factory integrating design and development, production and sales.",
   "aboutText2": "Our team has 20 years of experience in the sanitary ware industry. Through 3D modeling and simulation analysis, we provide tailor-made products to meet customer requirements. Adhering to \"Integrity First\" and \"Customer Supreme\", and to the spirit of Dedication, Devotion, Diligence and Innovation, we work to provide the best service and cost-effective products of excellent quality.",
   "footerNote": "Taizhou YIDE Sanitary Ware Technology Co., Ltd. - Faucet samples and quotations on request",
-  "seoDescription": "Taizhou YIDE Sanitary Ware manufacturer: VIENNA, NIZA, PRAGA, SELINNA and SENSE faucet series, plus every page of the 2026 catalogue online. Basin, kitchen, shower and bathtub mixers in coordinated finishes. Request samples and OEM quotations."
+  "seoDescription": "YIDE SANITARYWARE - Taizhou, China faucet manufacturer. VIENNA, NIZA, PRAGA, SELINNA and SENSE basin, kitchen, shower and bathtub mixer series, 100+ models, OEM/ODM, coordinated finishes, samples and quotations. Download the 2026 catalogue."
 };
